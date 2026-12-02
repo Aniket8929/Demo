@@ -1,0 +1,117 @@
+@font-face {
+    font-family: "PortfolioBody";
+    src: url("../font/2zoNf0T7ZVmzRFQrODmo5OiEeY.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "PortfolioDisplay";
+    src: url("../font/yDtI2UI8XcEg1W2je9XPN3Noo.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
+:root {
+    /* Color palette */
+    --color-brand: #CF090D;
+    --color-brand-dark: #a80408;
+    --color-accent-red: #B1080D;
+    --color-cream: #FFF4EB;
+    --color-ink: #24110F;
+    --color-project-background: #1B0807;
+    --color-paper: #FFF9F2;
+    --color-off-white: #F7F5F0;
+    --color-white: #FFF;
+    --color-black: #000;
+    --color-white-10: rgba(255, 255, 255, 0.1);
+    --color-white-25: rgba(255, 255, 255, 0.25);
+    --color-white-32: rgba(255, 255, 255, 0.32);
+    --color-white-55: rgba(255, 255, 255, 0.55);
+    --color-white-60: rgba(255, 255, 255, 0.6);
+    --color-paper-overlay: rgba(255, 249, 242, 0.8);
+    --color-capabilities-divider: #E5D9D1;
+    --color-project-hover: #F2D38C;
+    --color-sales-gradient-start: #F9E4A5;
+    --color-sales-gradient-end: #EBCB73;
+    --color-customer-gradient-start: #CFF0DE;
+    --color-customer-gradient-end: #A9DCC6;
+    --color-dashboard-badge: #201C2D;
+    --color-dashboard-arrow: #302925;
+    --color-dashboard-border: rgba(47, 39, 31, 0.12);
+    --color-dashboard-paper: #FFFCF6;
+    --color-dashboard-ink: #25211F;
+    --color-dashboard-brand: #51463F;
+    --color-dashboard-muted: #77706A;
+    --color-dashboard-divider: #E9E3DA;
+    --color-dashboard-border-light: #EEE9E1;
+    --color-dashboard-grid: #F0ECE5;
+    --color-sales-bar: #E8A33D;
+    --color-demo-stamp: #D5251D;
+    --color-demo-stamp-border: var(--color-white-32);
+    --color-device-frame: #202623;
+    --color-device-ink: #17231E;
+    --color-device-screen-start: #F7FFF9;
+    --color-device-screen-end: #DDF4E7;
+    --color-device-notch: #24312A;
+    --color-customer-stat: #C0E8D0;
+    --color-customer-bar: #62B88A;
+    --color-customer-legend: #4F6A58;
+    --color-floating-stat-border: rgba(44, 71, 56, 0.1);
+    --color-floating-stat: #D8F3E4;
+    --color-floating-stat-ink: #19372A;
+    --color-floating-stat-bar: #61B588;
+    --color-floating-stat-bar-alt: #F1B95D;
+    --color-pixel-teal: #00A99D;
+    --color-pixel-gold: #FFB000;
+    --color-pixel-orange: #FF6333;
+    --color-pixel-light: #F1F1F1;
+
+    /* Typography */
+    --font-body: "PortfolioBody", sans-serif;
+    --font-display: "PortfolioDisplay", var(--font-body);
+    --font-heading: Impact, "Arial Narrow", sans-serif;
+    --font-ui: Arial, Helvetica, sans-serif;
+    --font-dashboard: Arial, sans-serif;
+    --font-quote-mark: Georgia, serif;
+
+    --type-quote: clamp(2.25rem, 5.5vw, 5rem);
+    --type-capabilities-heading: clamp(2.5rem, 5.5vw, 5rem);
+    --type-projects-heading: clamp(3rem, 6.2vw, 5.25rem);
+    --type-capability-title: clamp(1.5rem, 2.5vw, 2.15rem);
+    --type-project-title: clamp(1.5rem, 2.5vw, 2rem);
+    --type-body-copy: clamp(1rem, 1.25vw, 1.125rem);
+    --line-height-copy: 1.6;
+    --line-height-project-description: 1.5;
+
+    /* Spacing */
+    --space-section-block: clamp(4rem, 8vw, 7rem);
+    --space-capabilities-inline: clamp(1.25rem, 4vw, 4rem);
+    --space-project-inline: clamp(1.25rem, 2vw, 2rem);
+    --space-testimonial-block: clamp(4rem, 9svh, 6rem);
+    --space-testimonial-inline: clamp(1.25rem, 5vw, 4rem);
+    --space-capability-list-top: clamp(3rem, 6vw, 5rem);
+    --space-project-header-bottom: clamp(3rem, 5vw, 4rem);
+    --space-project-grid-gap: clamp(1.5rem, 3vw, 2.5rem);
+    --space-project-section-bottom: 4rem;
+    --space-project-grid-gap-mobile: 2.5rem;
+    --space-project-header-gap-mobile: 1.25rem;
+    --space-project-card-gap-mobile: 0.65rem;
+
+    /* Shared shape, shadow, and motion values */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-pill: 999px;
+
+    --shadow-menu: 0 0 #0000, 0 0 #0000, 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+    --shadow-project-dashboard: 0 1.5rem 3.5rem rgba(40, 31, 24, 0.2);
+    --shadow-project-stamp: 0 0.5rem 1rem rgba(100, 19, 12, 0.2);
+    --shadow-floating-stat: 0 1rem 2rem rgba(24, 65, 45, 0.18);
+    --shadow-card-stack: 0 18px 40px rgba(58, 0, 0, 0.32), 0 4px 12px rgba(0, 0, 0, 0.16);
+
+    --motion-fast: 180ms;
+    --motion-card: 300ms;
+}

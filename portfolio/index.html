@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            safelist: ['bg-pixel-teal', 'bg-pixel-gold', 'bg-pixel-orange', 'bg-pixel-light'],
+            theme: {
+                extend: {
+                    colors: {
+                        brand: 'var(--color-brand)',
+                        'brand-dark': 'var(--color-brand-dark)',
+                        'accent-red': 'var(--color-accent-red)',
+                        cream: 'var(--color-cream)',
+                        ink: 'var(--color-ink)',
+                        'project-background': 'var(--color-project-background)',
+                        paper: 'var(--color-paper)',
+                        'off-white': 'var(--color-off-white)',
+                        'white-token': 'var(--color-white)',
+                        'black-token': 'var(--color-black)',
+                        'white-10': 'var(--color-white-10)',
+                        'white-25': 'var(--color-white-25)',
+                        'white-55': 'var(--color-white-55)',
+                        'white-60': 'var(--color-white-60)',
+                        'paper-overlay': 'var(--color-paper-overlay)',
+                        'capabilities-divider': 'var(--color-capabilities-divider)',
+                        'project-hover': 'var(--color-project-hover)',
+                        'sales-gradient-start': 'var(--color-sales-gradient-start)',
+                        'sales-gradient-end': 'var(--color-sales-gradient-end)',
+                        'customer-gradient-start': 'var(--color-customer-gradient-start)',
+                        'customer-gradient-end': 'var(--color-customer-gradient-end)',
+                        'dashboard-badge': 'var(--color-dashboard-badge)',
+                        'dashboard-arrow': 'var(--color-dashboard-arrow)',
+                        'dashboard-border': 'var(--color-dashboard-border)',
+                        'dashboard-paper': 'var(--color-dashboard-paper)',
+                        'dashboard-ink': 'var(--color-dashboard-ink)',
+                        'dashboard-brand': 'var(--color-dashboard-brand)',
+                        'dashboard-muted': 'var(--color-dashboard-muted)',
+                        'dashboard-divider': 'var(--color-dashboard-divider)',
+                        'dashboard-border-light': 'var(--color-dashboard-border-light)',
+                        'dashboard-grid': 'var(--color-dashboard-grid)',
+                        'sales-bar': 'var(--color-sales-bar)',
+                        'demo-stamp': 'var(--color-demo-stamp)',
+                        'demo-stamp-border': 'var(--color-demo-stamp-border)',
+                        'device-frame': 'var(--color-device-frame)',
+                        'device-ink': 'var(--color-device-ink)',
+                        'device-screen-start': 'var(--color-device-screen-start)',
+                        'device-screen-end': 'var(--color-device-screen-end)',
+                        'device-notch': 'var(--color-device-notch)',
+                        'customer-stat': 'var(--color-customer-stat)',
+                        'customer-bar': 'var(--color-customer-bar)',
+                        'customer-legend': 'var(--color-customer-legend)',
+                        'floating-stat-border': 'var(--color-floating-stat-border)',
+                        'floating-stat': 'var(--color-floating-stat)',
+                        'floating-stat-ink': 'var(--color-floating-stat-ink)',
+                        'floating-stat-bar': 'var(--color-floating-stat-bar)',
+                        'floating-stat-bar-alt': 'var(--color-floating-stat-bar-alt)',
+                        'pixel-teal': 'var(--color-pixel-teal)',
+                        'pixel-gold': 'var(--color-pixel-gold)',
+                        'pixel-orange': 'var(--color-pixel-orange)',
+                        'pixel-light': 'var(--color-pixel-light)'
+                    },
+                    fontFamily: {
+                        body: 'var(--font-body)',
+                        display: 'var(--font-display)',
+                        heading: 'var(--font-heading)',
+                        ui: 'var(--font-ui)',
+                        dashboard: 'var(--font-dashboard)',
+                        'quote-mark': 'var(--font-quote-mark)'
+                    },
+                    fontSize: {
+                        quote: 'var(--type-quote)',
+                        'capabilities-heading': 'var(--type-capabilities-heading)',
+                        'projects-heading': 'var(--type-projects-heading)',
+                        'capability-title': 'var(--type-capability-title)',
+                        'project-title': 'var(--type-project-title)',
+                        'body-copy': 'var(--type-body-copy)'
+                    },
+                    lineHeight: {
+                        copy: 'var(--line-height-copy)',
+                        description: 'var(--line-height-project-description)'
+                    },
+                    spacing: {
+                        'section-block': 'var(--space-section-block)',
+                        'capabilities-inline': 'var(--space-capabilities-inline)',
+                        'project-inline': 'var(--space-project-inline)',
+                        'testimonial-block': 'var(--space-testimonial-block)',
+                        'testimonial-inline': 'var(--space-testimonial-inline)',
+                        'capability-list-top': 'var(--space-capability-list-top)',
+                        'project-header-bottom': 'var(--space-project-header-bottom)',
+                        'project-grid-gap': 'var(--space-project-grid-gap)',
+                        'project-section-bottom': 'var(--space-project-section-bottom)',
+                        'project-grid-gap-mobile': 'var(--space-project-grid-gap-mobile)',
+                        'project-header-gap-mobile': 'var(--space-project-header-gap-mobile)',
+                        'project-card-gap-mobile': 'var(--space-project-card-gap-mobile)'
+                    },
+                    borderRadius: {
+                        'token-sm': 'var(--radius-sm)',
+                        'token-md': 'var(--radius-md)',
+                        'token-lg': 'var(--radius-lg)',
+                        'token-pill': 'var(--radius-pill)'
+                    },
+                    boxShadow: {
+                        menu: 'var(--shadow-menu)',
+                        dashboard: 'var(--shadow-project-dashboard)',
+                        'project-stamp': 'var(--shadow-project-stamp)',
+                        'floating-stat': 'var(--shadow-floating-stat)',
+                        'card-stack': 'var(--shadow-card-stack)'
+                    },
+                    transitionDuration: {
+                        fast: 'var(--motion-fast)',
+                        card: 'var(--motion-card)'
+                    },
+                    transitionTimingFunction: {
+                        design: 'ease'
+                    },
+                    backgroundImage: {
+                        'sales-dashboard': 'linear-gradient(140deg, var(--color-sales-gradient-start), var(--color-sales-gradient-end))',
+                        'customer-dashboard': 'linear-gradient(140deg, var(--color-customer-gradient-start), var(--color-customer-gradient-end))',
+                        'phone-screen': 'linear-gradient(160deg, var(--color-device-screen-start), var(--color-device-screen-end))',
+                        'chart-grid': 'repeating-linear-gradient(to bottom, transparent 0, transparent 24%, var(--color-dashboard-grid) 25%)',
+                        'stack-flowers': "url('./image/image5.jpg')",
+                        'stack-nature': "url('./image/image4.avif')",
+                        'stack-outdoors': "url('./image/image1.jpeg')",
+                        'stack-forest': "url('./image/image3.jpeg')",
+                        'stack-travel': "url('./image/image7.avif')"
+                    },
+                    keyframes: {
+                        cardEntrance: {
+                            from: { opacity: '0', filter: 'blur(4px)' },
+                            to: { opacity: '1', filter: 'blur(0)' }
+                        }
+                    },
+                    animation: {
+                        card: 'cardEntrance 0.55s ease-out var(--delay) both'
+                    },
+                    screens: {
+                        'max-760': { raw: '(max-width: 760px)' },
+                        'max-420': { raw: '(max-width: 420px)' },
+                        'max-360': { raw: '(max-width: 360px)' },
+                        short: { raw: '(max-height: 700px)' },
+                        'very-short': { raw: '(max-height: 500px)' }
+                    }
+                }
+            }
+        };
+    </script>
+    <script src="js/index.js" defer></script>
+</head>
+
+<body class="font-body">
+    <div class="bg-brand">
+        <!-- navigation bar -->
+        <nav class="relative z-20 flex items-center justify-between px-6 py-4">
+            <img src="./image/logo.avif" alt="Profile" class="h-12">
+            <button id="menu-button" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="menu-full"
+                class="relative z-20 flex items-center gap-2 rounded-full bg-white-token p-3 font-semibold text-brand shadow-menu transition hover:scale-105">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor" stroke-width="2">
+                    <path id="menu-open-icon" stroke-linecap="round" stroke-linejoin="round"
+                        d="M4 7h16M4 12h16M4 17h16" />
+                    <path id="menu-close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round"
+                        d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+            <section id="menu-full" aria-label="Main navigation"
+                class="fixed inset-0 z-10 hidden flex-col items-center justify-center bg-brand-dark px-6">
+                <ul class="w-full max-w-7xl">
+                    <li class="border-b border-white-25">
+                        <a href="#home"
+                            class="group flex items-center gap-8 rounded-lg px-4 py-5 text-white-token transition duration-300 hover:scale-[1.02] hover:bg-white-10">
+                            <span class="w-8 text-sm tracking-widest text-white-60">01</span>
+                            <span
+                                class="flex-1 text-right text-3xl font-semibold transition group-hover:translate-x-1 sm:text-5xl">Home</span>
+                        </a>
+                    </li>
+                    <li class="border-b border-white-25">
+                        <a href="#work"
+                            class="group flex items-center gap-8 rounded-lg px-4 py-5 text-white-token transition duration-300 hover:scale-[1.02] hover:bg-white-10">
+                            <span class="w-8 text-sm tracking-widest text-white-60">02</span>
+                            <span
+                                class="flex-1 text-right text-3xl font-semibold transition group-hover:translate-x-1 sm:text-5xl">Work</span>
+                        </a>
+                    </li>
+                    <li class="border-b border-white-25">
+                        <a href="#contact"
+                            class="group flex items-center gap-8 rounded-lg px-4 py-5 text-white-token transition duration-300 hover:scale-[1.02] hover:bg-white-10">
+                            <span class="w-8 text-sm tracking-widest text-white-60">03</span>
+                            <span
+                                class="flex-1 text-right text-3xl font-semibold transition group-hover:translate-x-1 sm:text-5xl">Contact</span>
+                        </a>
+                    </li>
+                    <li class="border-b border-white-25">
+                        <a href="#resume"
+                            class="group flex items-center gap-8 rounded-lg px-4 py-5 text-white-token transition duration-300 hover:scale-[1.02] hover:bg-white-10">
+                            <span class="w-8 text-sm tracking-widest text-white-60">04</span>
+                            <span
+                                class="flex-1 text-right text-3xl font-semibold transition group-hover:translate-x-1 sm:text-5xl">Resume</span>
+                        </a>
+                    </li>
+                </ul>
+            </section>
+        </nav>
+        <!-- home section -->
+        <section id="home" class="min-h-[calc(100svh-5rem)] flex flex-col items-center justify-center gap-2">
+            <!-- Hero Heading -->
+            <div class="text-center  -mt-12 px-4 ">
+                <h1 class="font-display text-[clamp(1.75rem,6vw,2.25rem)] leading-tight text-white-token sm:text-6xl font-bold">
+                    <span class="block animate-hero-title">
+                        Namaste I'm Aniket &
+                    </span>
+
+                    <span class="block animate-hero-subtitle">
+                        Data Analyst ✨
+                    </span>
+                </h1>
+            </div>
+
+            <!-- Card Stack -->
+
+            <div class="relative w-full  mt-12">
+
+                <!-- Floating Tags -->
+
+                <!-- Cards Container -->
+                <div id="cardStack" class="relative flex items-center justify-center">
+
+                    <div class="absolute z-[var(--index)] h-[195px] w-[130px] overflow-hidden rounded-[18px] border border-white-55 bg-stack-flowers bg-cover bg-center opacity-0 shadow-card-stack [transform:translateX(var(--offset))_rotate(var(--rotate))] will-change-[transform,opacity] animate-card transition-[transform,box-shadow,filter] duration-[300ms] ease-[ease] [--index:0] [--offset:-100px] [--rotate:-12deg] [--delay:0s] sm:h-[270px] sm:w-[180px] sm:rounded-[22px] sm:[--offset:-144px] md:h-[315px] md:w-[210px] md:[--offset:-168px] lg:h-[360px] lg:w-[240px] lg:[--offset:-192px] max-360:h-[162px] max-360:w-[108px] max-360:[--offset:-76px] short:aspect-[2/3] short:h-auto short:w-[180px] very-short:h-auto very-short:w-[clamp(88px,min(16svh,28vw),120px)]" role="img" aria-label="Pink flowers in a field">
+                    </div>
+
+
+
+                    <div class="absolute z-[var(--index)] h-[195px] w-[130px] overflow-hidden rounded-[18px] border border-white-55 bg-stack-nature bg-cover bg-center opacity-0 shadow-card-stack [transform:translateX(var(--offset))_rotate(var(--rotate))] will-change-[transform,opacity] animate-card transition-[transform,box-shadow,filter] duration-[300ms] ease-[ease] [--index:1] [--offset:-50px] [--rotate:-6deg] [--delay:0.08s] sm:h-[270px] sm:w-[180px] sm:rounded-[22px] sm:[--offset:-72px] md:h-[315px] md:w-[210px] md:[--offset:-84px] lg:h-[360px] lg:w-[240px] lg:[--offset:-96px] max-360:h-[162px] max-360:w-[108px] max-360:[--offset:-38px] short:aspect-[2/3] short:h-auto short:w-[180px] very-short:h-auto very-short:w-[clamp(88px,min(16svh,28vw),120px)]" role="img" aria-label="A nature photo">
+                    </div>
+
+                    <div class="absolute z-[var(--index)] h-[195px] w-[130px] overflow-hidden rounded-[18px] border border-white-55 bg-stack-outdoors bg-cover bg-center opacity-0 shadow-card-stack [transform:translateX(var(--offset))_rotate(var(--rotate))] will-change-[transform,opacity] animate-card transition-[transform,box-shadow,filter] duration-[300ms] ease-[ease] [--index:5] [--offset:0] [--rotate:0deg] [--delay:0.16s] sm:h-[270px] sm:w-[180px] sm:rounded-[22px] md:h-[315px] md:w-[210px] lg:h-[360px] lg:w-[240px] max-360:h-[162px] max-360:w-[108px] short:aspect-[2/3] short:h-auto short:w-[180px] very-short:h-auto very-short:w-[clamp(88px,min(16svh,28vw),120px)]" role="img" aria-label="Aniket outdoors">
+                    </div>
+
+                    <div class="absolute z-[var(--index)] h-[195px] w-[130px] overflow-hidden rounded-[18px] border border-white-55 bg-stack-forest bg-cover bg-center opacity-0 shadow-card-stack [transform:translateX(var(--offset))_rotate(var(--rotate))] will-change-[transform,opacity] animate-card transition-[transform,box-shadow,filter] duration-[300ms] ease-[ease] [--index:4] [--offset:50px] [--rotate:6deg] [--delay:0.24s] sm:h-[270px] sm:w-[180px] sm:rounded-[22px] sm:[--offset:72px] md:h-[315px] md:w-[210px] md:[--offset:84px] lg:h-[360px] lg:w-[240px] lg:[--offset:96px] max-360:h-[162px] max-360:w-[108px] max-360:[--offset:38px] short:aspect-[2/3] short:h-auto short:w-[180px] very-short:h-auto very-short:w-[clamp(88px,min(16svh,28vw),120px)]" role="img" aria-label="Aniket exploring a forest">
+                    </div>
+
+                    <div class="absolute z-[var(--index)] h-[195px] w-[130px] overflow-hidden rounded-[18px] border border-white-55 bg-stack-travel bg-cover bg-center opacity-0 shadow-card-stack [transform:translateX(var(--offset))_rotate(var(--rotate))] will-change-[transform,opacity] animate-card transition-[transform,box-shadow,filter] duration-[300ms] ease-[ease] [--index:2] [--offset:100px] [--rotate:12deg] [--delay:0.32s] sm:h-[270px] sm:w-[180px] sm:rounded-[22px] sm:[--offset:144px] md:h-[315px] md:w-[210px] md:[--offset:168px] lg:h-[360px] lg:w-[240px] lg:[--offset:192px] max-360:h-[162px] max-360:w-[108px] max-360:[--offset:76px] short:aspect-[2/3] short:h-auto short:w-[180px] very-short:h-auto very-short:w-[clamp(88px,min(16svh,28vw),120px)]" role="img" aria-label="A travel photo">
+                    </div>
+
+                </div>
+            </div>
+
+
+
+
+        </section>
+    </div>
+
+    <section id="pixel-transition-page" class="pixel-transition-page relative h-[200svh] motion-reduce:hidden" aria-hidden="true">
+        <div class="pixel-transition sticky top-0 grid h-[100svh] overflow-hidden bg-brand-dark pointer-events-none motion-reduce:hidden"></div>
+    </section>
+    <!-- about  -->
+    <section id="about"
+        class="flex min-h-[100svh] flex-col items-start justify-start bg-brand-dark px-[clamp(1.5rem,4vw,4rem)] pb-16 pt-12 text-left">
+        <h5
+            class="mb-12 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.18em] text-white-token sm:text-sm">
+            <span class="h-2 w-2 rounded-full bg-white-token"></span>
+            The center
+        </h5>
+        <h3
+            class="max-w-9xl font-heading text-[clamp(2.5rem,6.5vw,6rem)] uppercase leading-[0.88] tracking-[-0.045em] text-white-token">
+            Work with data for businesses that want to make smarter decisions, not just more decisions.
+        </h3>
+        <p class="mt-20 max-w-2xl text-[clamp(1rem,2vw,1.5rem)] leading-[1.4] text-white-token">
+            <span class="box-decoration-clone bg-black-token px-1.5 py-0.5">
+                Data, patterns, and insights, explored through curiosity, thoughtful analysis, and a belief that every
+                dataset has a story worth uncovering.
+            </span>
+        </p>
+    </section>
+
+
+    <section id="work" class="bg-project-background px-project-inline pb-project-section-bottom pt-section-block text-paper max-760:px-4" aria-labelledby="projects-heading">
+        <header class="mx-auto mb-project-header-bottom flex w-full max-w-[100rem] items-center justify-between gap-8 max-420:mb-10 max-420:flex-col max-420:items-start max-420:gap-project-header-gap-mobile">
+            <h2 id="projects-heading" class="font-heading text-projects-heading font-normal leading-[0.95] tracking-[-0.035em] max-760:text-[clamp(2.75rem,8vw,4rem)] max-420:text-[clamp(2.75rem,12vw,3.5rem)]">SELECTED WORK</h2>
+            <a class="inline-flex min-h-[2.85rem] flex-[0_0_auto] items-center justify-center gap-2 rounded-token-pill bg-paper px-[1.35rem] py-[0.8rem] font-ui text-[0.75rem] font-bold leading-none tracking-[0.05em] text-ink no-underline transition-[background-color,transform] duration-[180ms] ease-[ease] hover:-translate-y-0.5 hover:bg-project-hover max-760:min-h-[2.6rem] max-760:px-4 max-760:text-[0.7rem]" href="#project-grid">
+                ALL PROJECTS
+                <svg class="h-[0.95rem] w-[0.95rem]" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </a>
+        </header>
+        <div id="project-grid" class="mx-auto grid w-full max-w-[100rem] grid-cols-2 gap-project-grid-gap max-760:w-full max-760:max-w-[42rem] max-760:grid-cols-[minmax(0,1fr)] max-760:gap-project-grid-gap-mobile">
+            <article class="group min-w-0">
+                <div class="relative grid aspect-[1.34] place-items-center overflow-hidden rounded-[clamp(1.25rem,2vw,1.75rem)] bg-sales-dashboard max-760:aspect-[1.3]" role="img"
+                    aria-label="Illustrated sales dashboard using sample data">
+                    <span class="absolute left-4 top-4 z-[2] grid aspect-square w-8 place-items-center rounded-[0.55rem] bg-dashboard-badge text-paper" aria-hidden="true">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none">
+                            <path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6m4 6V4" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    <span class="absolute right-5 top-5 z-[2] grid aspect-square w-[clamp(2.75rem,5vw,3.5rem)] place-items-center rounded-full bg-paper-overlay text-dashboard-arrow transition-[transform,background-color] duration-[180ms] ease-[ease] group-hover:rotate-45 group-hover:bg-white-token" aria-hidden="true">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <div class="relative w-[78%] rounded-token-lg border border-dashboard-border bg-dashboard-paper p-[clamp(1rem,2vw,1.5rem)] text-dashboard-ink shadow-dashboard [transform:rotate(-4deg)] transition-transform duration-[300ms] ease-[ease] group-hover:[transform:rotate(-2deg)_translateY(-0.4rem)]" aria-hidden="true">
+                        <div class="flex items-center justify-between gap-2 border-b border-dashboard-divider pb-3 font-dashboard text-[0.55rem] font-bold leading-none tracking-[0.08em]">
+                            <span class="text-dashboard-brand">DATA / LAB</span>
+                            <span class="font-dashboard text-[0.5rem] font-bold leading-none tracking-[0.08em] text-dashboard-muted">SAMPLE DATA</span>
+                        </div>
+                        <h3 class="mb-[0.7rem] mt-[0.85rem] font-dashboard text-[clamp(0.9rem,1.8vw,1.25rem)] font-bold leading-[1.1]">Sales performance</h3>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div class="grid gap-[0.35rem] rounded-token-sm border border-dashboard-border-light bg-white-token p-[0.6rem]"><span class="font-dashboard text-[0.48rem] font-bold leading-[1.2] tracking-[0.04em] text-dashboard-muted">REVENUE</span><strong class="font-dashboard text-[clamp(0.65rem,1.4vw,1rem)] font-bold leading-none">$128K</strong></div>
+                            <div class="grid gap-[0.35rem] rounded-token-sm border border-dashboard-border-light bg-white-token p-[0.6rem]"><span class="font-dashboard text-[0.48rem] font-bold leading-[1.2] tracking-[0.04em] text-dashboard-muted">ORDERS</span><strong class="font-dashboard text-[clamp(0.65rem,1.4vw,1rem)] font-bold leading-none">1,420</strong></div>
+                            <div class="grid gap-[0.35rem] rounded-token-sm border border-dashboard-border-light bg-white-token p-[0.6rem]"><span class="font-dashboard text-[0.48rem] font-bold leading-[1.2] tracking-[0.04em] text-dashboard-muted">MARGIN</span><strong class="font-dashboard text-[clamp(0.65rem,1.4vw,1rem)] font-bold leading-none">18.6%</strong></div>
+                        </div>
+                        <div class="mt-[0.65rem] rounded-token-sm border border-dashboard-border-light bg-white-token p-[0.65rem]">
+                            <div class="flex justify-between gap-2 font-dashboard text-[0.48rem] font-bold leading-[1.2] tracking-[0.04em] text-dashboard-muted"><span>Monthly sales</span><span>JAN — JUN</span></div>
+                            <div class="mt-[0.4rem] flex h-[clamp(3rem,8vw,6rem)] items-end justify-around gap-[0.4rem] border-b border-dashboard-divider bg-chart-grid">
+                                <span class="h-[45%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[45%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[78%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[60%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[90%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[78%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span>
+                                <span class="h-[45%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[60%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[78%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[90%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[45%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span><span class="h-[60%] w-[5%] rounded-t-[0.2rem] bg-sales-bar"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="absolute left-[53%] top-[26%] z-[2] grid aspect-square w-[clamp(3.75rem,8vw,5.5rem)] rotate-[12deg] place-items-center rounded-full border-[0.25rem] border-dashed border-demo-stamp-border bg-demo-stamp font-dashboard text-[clamp(0.65rem,1.1vw,0.85rem)] font-extrabold leading-none tracking-[0.08em] text-white-token shadow-project-stamp" aria-hidden="true">DEMO</span>
+                </div>
+                <div class="mt-[1.1rem] flex items-baseline justify-between gap-4 max-420:flex-col max-420:items-start max-420:gap-project-card-gap-mobile">
+                    <h3 class="m-0 font-heading text-project-title font-normal leading-none">SALES OVERVIEW</h3>
+                    <div class="flex flex-wrap justify-end gap-2 text-right font-dashboard text-[0.75rem] font-bold leading-[1.2] tracking-[0.04em] max-420:justify-start max-420:text-left"><span>POWER BI</span><span>SQL</span></div>
+                </div>
+                <p class="mt-5 max-w-[36rem] font-ui text-body-copy leading-description">
+                    A sample dashboard for comparing revenue, order volume, and monthly sales trends.
+                </p>
+            </article>
+
+            <article class="group min-w-0">
+                <div class="relative grid aspect-[1.34] place-items-center overflow-hidden rounded-[clamp(1.25rem,2vw,1.75rem)] bg-customer-dashboard max-760:aspect-[1.3]" role="img"
+                    aria-label="Illustrated customer insights dashboard using sample data">
+                    <span class="absolute left-4 top-4 z-[2] grid aspect-square w-8 place-items-center rounded-[0.55rem] bg-dashboard-badge text-paper" aria-hidden="true">
+                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none">
+                            <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2" />
+                            <path
+                                d="M3.5 19c.5-3 2.3-4.5 5.5-4.5s5 1.5 5.5 4.5M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.1.5 3.3 1.9 3.7 4.2"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        </svg>
+                    </span>
+                    <span class="absolute right-5 top-5 z-[2] grid aspect-square w-[clamp(2.75rem,5vw,3.5rem)] place-items-center rounded-full bg-paper-overlay text-dashboard-arrow transition-[transform,background-color] duration-[180ms] ease-[ease] group-hover:rotate-45 group-hover:bg-white-token" aria-hidden="true">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none">
+                            <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </span>
+                    <div class="relative z-[1] h-[82%] aspect-[0.72] rounded-[2rem] border-[0.35rem] border-device-frame bg-device-frame p-[0.55rem] text-device-ink shadow-dashboard [transform:rotate(-13deg)] transition-transform duration-[300ms] ease-[ease] group-hover:[transform:rotate(-9deg)_translateY(-0.4rem)]" aria-hidden="true">
+                        <div class="flex h-full flex-col rounded-[1.45rem] bg-phone-screen px-[clamp(0.65rem,1.4vw,1rem)] py-4">
+                            <span class="mb-4 h-[0.35rem] w-[36%] flex-none self-center rounded-[1rem] bg-device-notch"></span>
+                            <span class="font-dashboard text-[0.5rem] font-bold leading-none tracking-[0.08em] text-dashboard-muted">SAMPLE DATA</span>
+                            <h3 class="mb-[0.8rem] mt-2 font-dashboard text-[clamp(0.85rem,1.6vw,1.15rem)] font-bold leading-[1.1]">Customer trends</h3>
+                            <div class="grid gap-[0.4rem] rounded-token-md bg-customer-stat p-3 font-dashboard text-[clamp(0.55rem,1vw,0.75rem)] font-semibold leading-[1.2]">
+                                <span>Returning customers</span>
+                                <strong class="text-[clamp(1.1rem,2.3vw,1.8rem)]">32%</strong>
+                            </div>
+                            <div class="mt-auto flex h-[34%] items-end justify-around gap-[0.3rem] rounded-token-md bg-white-token p-[0.6rem]">
+                                <span class="h-[42%] w-[12%] rounded-t-[0.4rem] bg-customer-bar"></span><span class="h-[75%] w-[12%] rounded-t-[0.4rem] bg-customer-bar"></span><span class="h-[58%] w-[12%] rounded-t-[0.4rem] bg-customer-bar"></span><span class="h-[75%] w-[12%] rounded-t-[0.4rem] bg-customer-bar"></span><span class="h-[42%] w-[12%] rounded-t-[0.4rem] bg-customer-bar"></span><span class="h-[58%] w-[12%] rounded-t-[0.4rem] bg-customer-bar"></span><span class="h-[42%] w-[12%] rounded-t-[0.4rem] bg-customer-bar"></span><span class="h-[75%] w-[12%] rounded-t-[0.4rem] bg-customer-bar"></span>
+                            </div>
+                            <div class="mt-2 flex justify-between gap-2 font-dashboard text-[0.45rem] font-bold leading-none tracking-[0.05em] text-customer-legend">
+                                <span>NEW</span><span>RETURNING</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="absolute bottom-[13%] left-[12%] z-[2] grid w-[31%] gap-[0.55rem] rounded-token-lg border border-floating-stat-border bg-floating-stat p-[clamp(0.65rem,1.5vw,1rem)] text-floating-stat-ink shadow-floating-stat [transform:rotate(5deg)]" aria-hidden="true">
+                        <span class="font-dashboard text-[0.5rem] font-bold leading-none tracking-[0.08em]">SEGMENTS</span>
+                        <strong class="font-dashboard text-[clamp(1rem,2.5vw,1.75rem)] font-bold leading-none">04</strong>
+                        <div class="flex gap-[0.2rem]"><i class="h-[0.55rem] w-[0.55rem] rounded-full bg-floating-stat-bar"></i><i class="h-[0.55rem] w-[0.55rem] rounded-full bg-floating-stat-bar-alt"></i><i class="h-[0.55rem] w-[0.55rem] rounded-full bg-floating-stat-bar"></i><i class="h-[0.55rem] w-[0.55rem] rounded-full bg-floating-stat-bar-alt"></i></div>
+                    </div>
+                </div>
+                <div class="mt-[1.1rem] flex items-baseline justify-between gap-4 max-420:flex-col max-420:items-start max-420:gap-project-card-gap-mobile">
+                    <h3 class="m-0 font-heading text-project-title font-normal leading-none">CUSTOMER TRENDS</h3>
+                    <div class="flex flex-wrap justify-end gap-2 text-right font-dashboard text-[0.75rem] font-bold leading-[1.2] tracking-[0.04em] max-420:justify-start max-420:text-left"><span>PYTHON</span><span>EXCEL</span></div>
+                </div>
+                <p class="mt-5 max-w-[36rem] font-ui text-body-copy leading-description">
+                    An exploration of sample purchase data to surface customer segments and repeat-order patterns.
+                </p>
+            </article>
+        </div>
+    </section>
+
+
+    <section class="relative overflow-hidden bg-cream px-capabilities-inline py-section-block font-ui text-ink" aria-labelledby="capabilities-heading">
+        <span class="absolute -left-[0.65rem] top-[3.5rem] h-6 w-6 rounded-full bg-accent-red" aria-hidden="true"></span>
+        <header class="mx-auto w-full max-w-[88rem]">
+            <p class="mb-6 flex items-center gap-[0.65rem] text-[0.9rem] font-bold tracking-[0.08em]"><span class="h-2 w-2 rounded-full bg-current" aria-hidden="true"></span> WHAT I DO</p>
+            <h2 id="capabilities-heading" class="m-0 font-heading text-capabilities-heading font-normal leading-[1.02] tracking-[-0.02em]">FOUR WAYS I PUT DATA TO WORK.</h2>
+        </header>
+
+        <ol class="mx-auto mt-capability-list-top w-full max-w-[88rem] list-none border-t border-capabilities-divider p-0">
+            <li class="group grid grid-cols-[minmax(3rem,0.16fr)_minmax(14rem,1.35fr)_minmax(17rem,1fr)] items-center gap-[clamp(1rem,2vw,2rem)] border-b border-capabilities-divider py-[clamp(1.75rem,3vw,2.5rem)] transition-[color,border-color] duration-[180ms] ease-[ease] hover:border-accent-red hover:text-accent-red max-760:grid-cols-[2.75rem_minmax(0,1fr)] max-760:gap-x-[1.1rem] max-760:gap-y-[0.85rem] max-760:py-6 max-420:grid-cols-[2.25rem_minmax(0,1fr)] max-420:gap-x-3">
+                <span class="pt-[0.2rem] text-[0.95rem] font-bold transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2">01</span>
+                <h3 class="m-0 font-heading text-capability-title font-normal leading-[1.1] transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2">DATA ANALYSIS</h3>
+                <p class="m-0 max-w-[32rem] text-body-copy leading-copy transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2 max-760:col-start-2 max-760:max-w-[42rem]">Clean, explore, and interpret datasets to reveal patterns that matter.</p>
+            </li>
+            <li class="group grid grid-cols-[minmax(3rem,0.16fr)_minmax(14rem,1.35fr)_minmax(17rem,1fr)] items-center gap-[clamp(1rem,2vw,2rem)] border-b border-capabilities-divider py-[clamp(1.75rem,3vw,2.5rem)] transition-[color,border-color] duration-[180ms] ease-[ease] hover:border-accent-red hover:text-accent-red max-760:grid-cols-[2.75rem_minmax(0,1fr)] max-760:gap-x-[1.1rem] max-760:gap-y-[0.85rem] max-760:py-6 max-420:grid-cols-[2.25rem_minmax(0,1fr)] max-420:gap-x-3">
+                <span class="pt-[0.2rem] text-[0.95rem] font-bold transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2">02</span>
+                <h3 class="m-0 font-heading text-capability-title font-normal leading-[1.1] transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2">DATA VISUALIZATION</h3>
+                <p class="m-0 max-w-[32rem] text-body-copy leading-copy transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2 max-760:col-start-2 max-760:max-w-[42rem]">Build clear charts and dashboards that make findings easy to understand.</p>
+            </li>
+            <li class="group grid grid-cols-[minmax(3rem,0.16fr)_minmax(14rem,1.35fr)_minmax(17rem,1fr)] items-center gap-[clamp(1rem,2vw,2rem)] border-b border-capabilities-divider py-[clamp(1.75rem,3vw,2.5rem)] transition-[color,border-color] duration-[180ms] ease-[ease] hover:border-accent-red hover:text-accent-red max-760:grid-cols-[2.75rem_minmax(0,1fr)] max-760:gap-x-[1.1rem] max-760:gap-y-[0.85rem] max-760:py-6 max-420:grid-cols-[2.25rem_minmax(0,1fr)] max-420:gap-x-3">
+                <span class="pt-[0.2rem] text-[0.95rem] font-bold transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2">03</span>
+                <h3 class="m-0 font-heading text-capability-title font-normal leading-[1.1] transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2">REPORTING</h3>
+                <p class="m-0 max-w-[32rem] text-body-copy leading-copy transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2 max-760:col-start-2 max-760:max-w-[42rem]">Create reliable reports to track KPIs and business performance.</p>
+            </li>
+            <li class="group grid grid-cols-[minmax(3rem,0.16fr)_minmax(14rem,1.35fr)_minmax(17rem,1fr)] items-center gap-[clamp(1rem,2vw,2rem)] border-b border-capabilities-divider py-[clamp(1.75rem,3vw,2.5rem)] transition-[color,border-color] duration-[180ms] ease-[ease] hover:border-accent-red hover:text-accent-red max-760:grid-cols-[2.75rem_minmax(0,1fr)] max-760:gap-x-[1.1rem] max-760:gap-y-[0.85rem] max-760:py-6 max-420:grid-cols-[2.25rem_minmax(0,1fr)] max-420:gap-x-3">
+                <span class="pt-[0.2rem] text-[0.95rem] font-bold transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2">04</span>
+                <h3 class="m-0 font-heading text-capability-title font-normal leading-[1.1] transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2">BUSINESS INSIGHTS</h3>
+                <p class="m-0 max-w-[32rem] text-body-copy leading-copy transition-transform duration-[180ms] ease-[ease] motion-safe:group-hover:translate-x-2 max-760:col-start-2 max-760:max-w-[42rem]">Turn findings into practical recommendations for the next decision.</p>
+            </li>
+        </ol>
+    </section>
+    <section class="relative grid min-h-[100svh] place-items-center overflow-hidden bg-accent-red px-testimonial-inline py-testimonial-block text-off-white" aria-label="A note on my approach to data">
+
+        <figure class="m-0 w-full max-w-[1100px] text-center">
+            <span class="mb-[clamp(1.25rem,4svh,2.5rem)] block font-quote-mark text-[clamp(4rem,8vw,10rem)] font-normal leading-[0.65]" aria-hidden="true">“</span>
+            <blockquote>
+                <p class="m-0 font-heading text-quote font-normal leading-[0.96] tracking-[-0.035em] uppercase">
+                    The more we know, the more we realize how much we do not know.
+                </p>
+            </blockquote>
+            <figcaption class="mt-[clamp(1.75rem,5svh,3rem)] text-[clamp(0.8rem,1vw,0.85rem)] font-medium tracking-[0.06em]">Aristotle</figcaption>
+        </figure>
+    </section>
+
+
+
+
+
+</body>
+</html>
