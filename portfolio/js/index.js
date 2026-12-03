@@ -3,13 +3,28 @@ const menuFull = document.getElementById('menu-full');
 const menuOpenIcon = document.getElementById('menu-open-icon');
 const menuCloseIcon = document.getElementById('menu-close-icon');
 
+function createAnimationFrameScheduler(update) {
+    let updateScheduled = false;
+
+    return function scheduleUpdate() {
+        if (updateScheduled) return;
+        updateScheduled = true;
+        window.requestAnimationFrame(() => {
+            updateScheduled = false;
+            update();
+        });
+    };
+}
+
 function setMenuOpen(isOpen) {
     menuFull.classList.toggle('hidden', !isOpen);
     menuFull.classList.toggle('flex', isOpen);
+    menuFull.setAttribute('aria-hidden', String(!isOpen));
     menuButton.setAttribute('aria-expanded', String(isOpen));
     menuButton.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
     menuOpenIcon.classList.toggle('hidden', isOpen);
     menuCloseIcon.classList.toggle('hidden', !isOpen);
+    document.documentElement.classList.toggle('menu-open', isOpen);
 }
 
 menuButton.addEventListener('click', () => {
@@ -20,11 +35,35 @@ menuFull.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => setMenuOpen(false));
 });
 
+const parallaxHero = document.getElementById('home');
+
+if (parallaxHero && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const parallaxLayers = {
+        stars: parallaxHero.querySelector('.parallax-hero__stars'),
+        mountainsBehind: parallaxHero.querySelector('.parallax-hero__mountains-behind'),
+        mountainsFront: parallaxHero.querySelector('.parallax-hero__mountains-front')
+    };
+
+    function updateParallax() {
+        const heroBounds = parallaxHero.getBoundingClientRect();
+        const progress = Math.max(0, Math.min(1, (window.innerHeight - heroBounds.bottom) / parallaxHero.offsetHeight));
+        const starsTravel = Math.min(24, parallaxHero.clientWidth * 0.035);
+
+        parallaxLayers.stars.style.setProperty('--parallax-x', `${progress * starsTravel}px`);
+        parallaxLayers.mountainsBehind.style.setProperty('--parallax-y', `${progress * 14}px`);
+        parallaxLayers.mountainsFront.style.setProperty('--parallax-y', '0px');
+    }
+
+    const scheduleParallaxUpdate = createAnimationFrameScheduler(updateParallax);
+    window.addEventListener('scroll', scheduleParallaxUpdate, { passive: true });
+    window.addEventListener('resize', scheduleParallaxUpdate);
+    updateParallax();
+}
+
 const transitionPages = Array.from(document.querySelectorAll('.pixel-transition-page'));
 
 if (transitionPages.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const pixelSize = 40;
-    let scrollUpdateScheduled = false;
 
     const transitionStates = transitionPages.map((transitionPage) => ({
         transitionPage,
@@ -84,15 +123,8 @@ if (transitionPages.length && !window.matchMedia('(prefers-reduced-motion: reduc
                 pixel.classList.toggle('scale-[0.8]', isCleared);
             });
         });
-
-        scrollUpdateScheduled = false;
     }
-
-    function schedulePixelTransitionUpdate() {
-        if (scrollUpdateScheduled) return;
-        scrollUpdateScheduled = true;
-        window.requestAnimationFrame(updatePixelTransitions);
-    }
+    const schedulePixelTransitionUpdate = createAnimationFrameScheduler(updatePixelTransitions);
 
     function handleResize() {
         transitionStates.forEach(createPixelGrid);
@@ -108,3 +140,16 @@ if (transitionPages.length && !window.matchMedia('(prefers-reduced-motion: reduc
 document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape') setMenuOpen(false);
 });
+
+
+
+document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+
+
+
+
+
+
+            
