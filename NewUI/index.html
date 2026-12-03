@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gen - Aniket</title>
+    <link rel="stylesheet" href="css/index.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="js/tailwind.config.js"></script>
+    <script src="js/index.js" defer></script>
+    <script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.14.2/ScrollTrigger.min.js"></script>
+
+</head>
+
+<body class="font-body">
+
+    <header>
+
+        <!-- navbar -->
+        <nav class="absolute inset-x-0 top-0 z-50 flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4"
+            aria-label="Main navigation">
+
+            <!-- Logo -->
+            <a href="/" aria-label="Go to homepage" class="relative z-[60] shrink-0">
+                <img src="./image/logo.avif" alt="Aniket Portfolio Logo" class="h-9 w-auto object-contain sm:h-12">
+            </a>
+
+            <!-- Menu Toggle -->
+            <button id="menu-button" type="button" aria-label="Open menu" aria-expanded="false"
+                aria-controls="menu-full"
+                class="relative z-[60] flex shrink-0 items-center justify-center rounded-full bg-white p-2.5 text-[#fa521a] transition-transform duration-300 hover:scale-105 sm:p-3">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+                    aria-hidden="true">
+
+                    <path id="menu-open-icon" stroke-linecap="round" stroke-linejoin="round"
+                        d="M4 7h16M4 12h16M4 17h16" />
+
+                    <path id="menu-close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round"
+                        d="M6 6l12 12M18 6L6 18" />
+                </svg>
+            </button>
+
+            <section id="menu-full" aria-label="Navigation links" aria-hidden="true" inert
+                class="fixed inset-0 z-40 hidden h-[100dvh] max-h-[100dvh] w-full flex-col items-center justify-start overflow-x-hidden overflow-y-auto overscroll-contain bg-[#fa521a] px-4 pb-8 pt-24 sm:justify-center sm:px-8 sm:py-16">
+
+                <ul class="my-auto w-full max-w-7xl">
+
+                    <!-- Home -->
+                    <li class="border-b border-white/25">
+                        <a href="#home"
+                            class="group flex min-w-0 items-center gap-3 rounded-xl px-2 py-4 text-white transition-colors duration-200 hover:bg-white/10 sm:gap-8 sm:px-4 sm:py-6 md:py-7">
+
+                            <span class="w-7 shrink-0 text-xs tracking-widest opacity-60 sm:w-8 sm:text-sm">01</span>
+
+                            <span
+                                class="min-w-0 flex-1 break-words text-right text-2xl font-semibold transition-transform duration-300 group-hover:translate-x-1 sm:text-4xl md:text-5xl">
+                                Home
+                            </span>
+                        </a>
+                    </li>
+
+                    <!-- Work -->
+                    <li class="border-b border-white/25">
+                        <a href="#work"
+                            class="group flex min-w-0 items-center gap-3 rounded-xl px-2 py-4 text-white transition-colors duration-200 hover:bg-white/10 sm:gap-8 sm:px-4 sm:py-6 md:py-7">
+
+                            <span class="w-7 shrink-0 text-xs tracking-widest opacity-60 sm:w-8 sm:text-sm">02</span>
+
+                            <span
+                                class="min-w-0 flex-1 break-words text-right text-2xl font-semibold transition-transform duration-300 group-hover:translate-x-1 sm:text-4xl md:text-5xl">
+                                Work
+                            </span>
+                        </a>
+                    </li>
+
+                    <!-- Contact -->
+                    <li class="border-b border-white/25">
+                        <a href="https://mail.google.com/mail/u/0/?fs=1&to=aniketkumarrai271@gmail.com&tf=cm"
+                            target="_blank" rel="noopener noreferrer"
+                            class="group flex min-w-0 items-center gap-3 rounded-xl px-2 py-4 text-white transition-colors duration-200 hover:bg-white/10 sm:gap-8 sm:px-4 sm:py-6 md:py-7">
+
+                            <span class="w-7 shrink-0 text-xs tracking-widest opacity-60 sm:w-8 sm:text-sm">03</span>
+
+                            <span
+                                class="min-w-0 flex-1 break-words text-right text-2xl font-semibold transition-transform duration-300 group-hover:translate-x-1 sm:text-4xl md:text-5xl">
+                                Contact
+                            </span>
+                        </a>
+                    </li>
+
+                    <!-- Resume -->
+                    <li>
+                        <a href="https://drive.google.com/file/d/1vZgKrZvF5r1v4-6uh-MtofZFNR2BpnNc/view" target="_blank"
+                            rel="noopener noreferrer"
+                            class="group flex min-w-0 items-center gap-3 rounded-xl px-2 py-4 text-white transition-colors duration-200 hover:bg-white/10 sm:gap-8 sm:px-4 sm:py-6 md:py-7">
+
+                            <span class="w-7 shrink-0 text-xs tracking-widest opacity-60 sm:w-8 sm:text-sm">04</span>
+
+                            <span
+                                class="min-w-0 flex-1 break-words text-right text-2xl font-semibold transition-transform duration-300 group-hover:translate-x-1 sm:text-4xl md:text-5xl">
+                                Resume
+                            </span>
+                        </a>
+                    </li>
+
+                </ul>
+            </section>
+        </nav>
+
+        <!-- landing page-->
+        <section id="hero" aria-label="Introduction video"
+            class="relative h-[100svh] min-h-[100svh] w-full overflow-hidden bg-[#111111]">
+            <video id="heroVideo" autoplay muted loop playsinline preload="metadata"
+                aria-label="Portfolio introduction video" class="absolute inset-0 h-full w-full object-cover">
+                <source src="./video/Video-2051.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+            </video>
+        </section>
+
+    </header>
+
+
+
+    <main>
+
+        <section
+            class="relative isolate grid min-h-svh place-items-center overflow-hidden  bg-[linear-gradient(rgba(255,255,255,0.035)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.035)_1px,transparent_1px)] bg-center bg-size-[80px_80px] px-5 pt-28 pb-16 text-white [font-family:var(--font-ui,sans-serif)] max-[600px]:px-4 max-[600px]:pt-32 max-[600px]:pb-12 max-[360px]:px-3"
+            aria-labelledby="hello-heading">
+            <!-- Left Decorative Card -->
+            <figure
+                class="absolute top-[30%] left-[max(5%,calc((100%-77rem)/2))] z-10 m-0 w-[9.5rem] rotate-[9deg] bg-white p-[0.55rem_0.55rem_0.7rem] text-[#111111] shadow-[0_0.8rem_1.4rem_rgba(0,0,0,0.2)] max-[900px]:top-[8%] max-[900px]:left-[4%] max-[900px]:w-[7.5rem] max-[600px]:hidden"
+                aria-hidden="true">
+                <div
+                    class="relative h-[8.3rem] overflow-hidden bg-white bg-[linear-gradient(rgba(17,17,17,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(17,17,17,0.08)_1px,transparent_1px)] bg-size-[1.25rem_1.25rem] max-[900px]:h-[6.5rem]">
+
+                    <span class="absolute top-2 left-2 text-[0.45rem] font-bold tracking-[0.08em]">
+                        DATA / 2026
+                    </span>
+
+                    <div
+                        class="absolute right-[0.65rem] bottom-[0.55rem] left-[0.65rem] flex h-[3.8rem] items-end justify-around border-b border-[#111111]">
+                        <i class="h-[34%] w-3 bg-[#fa521a]"></i>
+                        <i class="h-[52%] w-3 bg-[#fa521a]"></i>
+                        <i class="h-[42%] w-3 bg-[#fa521a]"></i>
+                        <i class="h-[76%] w-3 bg-[#fa521a]"></i>
+                        <i class="h-[62%] w-3 bg-[#fa521a]"></i>
+                        <i class="h-[92%] w-3 bg-[#fa521a]"></i>
+                    </div>
+
+                    <svg class="absolute right-[0.55rem] bottom-[0.65rem] left-[0.55rem] w-[calc(100%-1.1rem)]"
+                        viewBox="0 0 160 48" fill="none">
+                        <path d="m3 38 27-9 24 6 24-20 23 9 23-19 33 8" stroke="#fa521a" stroke-width="4"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div>
+
+                <figcaption class="pt-[0.45rem] text-center text-[0.8rem] italic">
+                    finding the pattern
+                </figcaption>
+            </figure>
+
+            <!-- Right Decorative Card -->
+            <figure
+                class="absolute top-[30%] right-[max(5%,calc((100%-77rem)/2))] z-10 m-0 w-[9.5rem] -rotate-[9deg] bg-white p-[0.55rem_0.55rem_0.7rem] text-[#111111] shadow-[0_0.8rem_1.4rem_rgba(0,0,0,0.2)] max-[900px]:top-[8%] max-[900px]:right-[4%] max-[900px]:w-[7.5rem] max-[600px]:hidden"
+                aria-hidden="true">
+                <div
+                    class="relative h-[8.3rem] overflow-hidden bg-white p-[1.65rem_0.6rem_0.6rem] max-[900px]:h-[6.5rem]">
+
+                    <span class="absolute top-2 left-2 text-[0.45rem] font-bold tracking-[0.08em]">
+                        INSIGHT / 04
+                    </span>
+
+                    <div class="absolute top-[0.65rem] left-[0.6rem] flex gap-[0.2rem]">
+                        <i class="size-[0.35rem] rounded-full bg-[#fa521a]"></i>
+                        <i class="size-[0.35rem] rounded-full bg-[#fa521a]"></i>
+                        <i class="size-[0.35rem] rounded-full bg-[#fa521a]"></i>
+                    </div>
+
+                    <div class="grid h-full grid-cols-[1.5fr_1fr] gap-[0.45rem]">
+
+                        <div class="flex items-end gap-[0.2rem] border border-[#111111] bg-white p-[0.45rem]">
+                            <i class="h-[35%] flex-1 bg-[#fa521a]"></i>
+                            <i class="h-[66%] flex-1 bg-[#fa521a]"></i>
+                            <i class="h-[48%] flex-1 bg-[#fa521a]"></i>
+                            <i class="h-[84%] flex-1 bg-[#fa521a]"></i>
+                            <i class="h-[72%] flex-1 bg-[#fa521a]"></i>
+                        </div>
+
+                        <div
+                            class="flex flex-col justify-around gap-[0.2rem] border border-[#111111] bg-white p-[0.45rem]">
+                            <i class="h-[0.42rem] w-[65%] rounded-full bg-[#fa521a]"></i>
+                            <i class="h-[0.42rem] w-full rounded-full bg-[#111111]"></i>
+                            <i class="h-[0.42rem] w-full rounded-full bg-[#111111]"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <figcaption class="pt-[0.45rem] text-center text-[0.8rem] italic">
+                    my workspace
+                </figcaption>
+            </figure>
+
+            <!-- Main Content -->
+            <div class="relative z-20 w-full max-w-[48rem] text-center max-[900px]:max-w-[42rem]">
+
+                <p
+                    class="mx-auto mb-8 table border border-white/40 px-3 py-[0.4rem] text-[clamp(1rem,2vw,1.4rem)] font-medium tracking-[-0.05em] max-[600px]:mb-6">
+                    what's up
+                </p>
+
+                <h2 id="hello-heading"
+                    class="m-0 text-[clamp(2rem,4.2vw,3.55rem)] leading-[1.14] font-medium tracking-[-0.065em] [text-wrap:balance] max-[600px]:text-[clamp(2rem,8vw,2.8rem)] max-[600px]:leading-[1.16] max-[360px]:text-[1.85rem]">
+                    Namaste! 🙏 I'm Aniket, a data analyst who gets excited about making
+
+                    <svg class="inline-block h-[0.65em] w-[0.65em] align-[0.04em] text-[#fa521a]" viewBox="0 0 40 40"
+                        aria-hidden="true">
+                        <path d="M20 0 23.5 16.5 40 20l-16.5 3.5L20 40l-3.5-16.5L0 20l16.5-3.5L20 0Z"
+                            fill="currentColor" />
+                    </svg>
+
+                    complicated data simple<span class="text-[#fa521a]">.</span>
+                </h2>
+
+                <!-- Skills -->
+                <ul class="mx-auto mt-10 flex list-none flex-wrap justify-center gap-[0.55rem] p-0 max-[600px]:mt-8 max-[600px]:gap-[0.45rem]"
+                    aria-label="Areas of focus">
+
+                    <!-- Data Analysis -->
+                    <li
+                        class="inline-flex min-h-12 items-center gap-[0.55rem] whitespace-nowrap rounded-[0.6rem] bg-[#111111] px-[0.7rem] py-[0.35rem] text-[clamp(0.95rem,2vw,1.35rem)] leading-none font-medium tracking-[-0.045em] max-[600px]:min-h-[2.7rem] max-[600px]:gap-[0.4rem] max-[600px]:px-[0.55rem] max-[600px]:py-[0.3rem] max-[600px]:text-[clamp(0.85rem,3.7vw,1rem)] max-[360px]:text-[0.82rem]">
+                        <svg class="grid size-[2.2rem] shrink-0 place-items-center p-[0.3rem] max-[600px]:size-[1.8rem] max-[360px]:size-[1.6rem]"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 3v18h18" />
+                            <path d="m7 14 4-4 3 3 6-7" />
+                            <circle cx="18" cy="6" r="2" />
+                        </svg>
+                        <span>Data Analysis</span>
+                    </li>
+
+                    <!-- Data Visualization -->
+                    <li
+                        class="inline-flex min-h-12 items-center gap-[0.55rem] whitespace-nowrap rounded-[0.6rem] bg-[#111111] px-[0.7rem] py-[0.35rem] text-[clamp(0.95rem,2vw,1.35rem)] leading-none font-medium tracking-[-0.045em] max-[600px]:min-h-[2.7rem] max-[600px]:gap-[0.4rem] max-[600px]:px-[0.55rem] max-[600px]:py-[0.3rem] max-[600px]:text-[clamp(0.85rem,3.7vw,1rem)] max-[360px]:text-[0.82rem]">
+                        <svg class="size-[2.2rem] shrink-0 p-[0.3rem] max-[600px]:size-[1.8rem] max-[360px]:size-[1.6rem]"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 21h18" />
+                            <rect x="5" y="11" width="3.5" height="10" rx="1" />
+                            <rect x="10.5" y="6" width="3.5" height="15" rx="1" />
+                            <rect x="16" y="3" width="3.5" height="18" rx="1" />
+                        </svg>
+                        <span>Data Visualization</span>
+                    </li>
+
+                    <!-- SQL -->
+                    <li
+                        class="inline-flex min-h-12 items-center gap-[0.55rem] whitespace-nowrap rounded-[0.6rem] bg-[#111111] px-[0.7rem] py-[0.35rem] text-[clamp(0.95rem,2vw,1.35rem)] leading-none font-medium tracking-[-0.045em] max-[600px]:min-h-[2.7rem] max-[600px]:gap-[0.4rem] max-[600px]:px-[0.55rem] max-[600px]:py-[0.3rem] max-[600px]:text-[clamp(0.85rem,3.7vw,1rem)] max-[360px]:text-[0.82rem]">
+                        <svg class="size-[2.2rem] shrink-0 p-[0.3rem] max-[600px]:size-[1.8rem] max-[360px]:size-[1.6rem]"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <ellipse cx="12" cy="5" rx="8" ry="3" />
+                            <path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5" />
+                            <path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3" />
+                        </svg>
+                        <span>SQL</span>
+                    </li>
+
+                    <!-- Python -->
+                    <li
+                        class="inline-flex min-h-12 items-center gap-[0.55rem] whitespace-nowrap rounded-[0.6rem] bg-[#111111] px-[0.7rem] py-[0.35rem] text-[clamp(0.95rem,2vw,1.35rem)] leading-none font-medium tracking-[-0.045em] max-[600px]:min-h-[2.7rem] max-[600px]:gap-[0.4rem] max-[600px]:px-[0.55rem] max-[600px]:py-[0.3rem] max-[600px]:text-[clamp(0.85rem,3.7vw,1rem)] max-[360px]:text-[0.82rem]">
+                        <svg class="size-[2.2rem] shrink-0 p-[0.3rem] max-[600px]:size-[1.8rem] max-[360px]:size-[1.6rem]"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M12 2C8.8 2 7 3.1 7 5.3V8h5v1H5.8C3.7 9 2 10.8 2 13.2v2.3C2 18 3.8 19 6 19h2v-3c0-1.7 1.4-3 3-3h5c1.1 0 2-.9 2-2V5.3C18 3.1 15.8 2 12 2Z" />
+                            <path
+                                d="M12 22c3.2 0 5-1.1 5-3.3V16h-5v-1h6.2c2.1 0 3.8-1.8 3.8-4.2V8.5C22 6 20.2 5 18 5h-2" />
+                            <circle cx="9" cy="5.5" r=".8" fill="currentColor" />
+                            <circle cx="15" cy="18.5" r=".8" fill="currentColor" />
+                        </svg>
+                        <span>Python</span>
+                    </li>
+
+                    <!-- Power BI -->
+                    <li
+                        class="inline-flex min-h-12 items-center gap-[0.55rem] whitespace-nowrap rounded-[0.6rem] bg-[#111111] px-[0.7rem] py-[0.35rem] text-[clamp(0.95rem,2vw,1.35rem)] leading-none font-medium tracking-[-0.045em] max-[600px]:min-h-[2.7rem] max-[600px]:gap-[0.4rem] max-[600px]:px-[0.55rem] max-[600px]:py-[0.3rem] max-[600px]:text-[clamp(0.85rem,3.7vw,1rem)] max-[360px]:text-[0.82rem]">
+                        <svg class="size-[2.2rem] shrink-0 p-[0.3rem] max-[600px]:size-[1.8rem] max-[360px]:size-[1.6rem]"
+                            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M3 21h18" />
+                            <path d="M5 17V12" />
+                            <path d="M10 17V8" />
+                            <path d="M15 17V5" />
+                            <path d="M20 17V2" />
+                        </svg>
+                        <span>Power BI</span>
+                    </li>
+
+                </ul>
+            </div>
+        </section>
+
+
+
+
+        <section
+            class="flex min-h-svh flex-col items-start justify-start  px-[clamp(1.5rem,4vw,4rem)] pt-12 pb-16 text-left">
+            <!-- Section Label -->
+            <h5
+                class="mb-12 flex items-center gap-3 text-xs font-semibold tracking-[0.18em] text-white uppercase sm:text-sm">
+                <span class="size-2 shrink-0 rounded-full bg-white" aria-hidden="true"></span>
+                The center
+            </h5>
+
+            <!-- Main Heading -->
+            <h2 id="about-heading"
+                class="reveal-text max-w-[80rem] font-display text-[clamp(2.5rem,6.5vw,6rem)] leading-[0.88] font-normal tracking-[-0.045em] uppercase">
+                Work with data for businesses that want to make smarter decisions, not just more decisions.
+            </h2>
+
+            <!-- Description -->
+            <p class="reveal-para mt-20 max-w-2xl font-body text-[clamp(1rem,2vw,1.5rem)] leading-[1.4] text-white">
+                <span class="box-decoration-clone bg-dark px-1.5 py-0.5">
+                    Data, patterns, and insights, explored through curiosity, thoughtful analysis, and a belief that
+                    every
+                    dataset has a story worth uncovering.
+                </span>
+            </p>
+        </section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        <section id="work" aria-labelledby="projects-heading"
+            class="overflow-hidden bg-dark px-[clamp(1rem,4vw,4rem)] pt-[clamp(3rem,7vw,6rem)] pb-[clamp(4rem,9vw,8rem)] text-white">
+            <header
+                class="mx-auto mb-[clamp(2.5rem,6vw,5rem)] flex w-full max-w-[100rem] items-center justify-between gap-6 max-[600px]:flex-col max-[600px]:items-start">
+
+                <h2 id="projects-heading"
+                    class="font-display text-[clamp(2.5rem,6.5vw,6rem)] leading-[0.95] font-normal tracking-[-0.045em]">
+                    My WORK
+                </h2>
+
+                <a href="#project-grid"
+                    class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/40 px-5 py-3 font-body text-xs font-bold tracking-[0.05em] text-white transition-colors hover:bg-white hover:text-dark max-[600px]:min-h-10 max-[600px]:px-4">
+                    All Projects
+
+                    <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                </a>
+            </header>
+
+
+            <!-- Projects List -->
+            <div id="project-grid" class="mx-auto grid w-full max-w-[100rem] gap-[clamp(4rem,9vw,8rem)]">
+
+
+                <article
+                    class="group grid min-w-0 grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-center gap-[clamp(2rem,5vw,5rem)] max-[900px]:grid-cols-1 max-[900px]:gap-7">
+
+                    <!-- Project Visual -->
+                    <div class="relative grid aspect-[1.34] min-w-0 place-items-center overflow-hidden rounded-[clamp(1rem,2vw,1.75rem)] bg-[#e8e5dd] max-[900px]:aspect-[1.4] max-[600px]:aspect-[1.2] max-[420px]:aspect-[1.05]"
+                        role="img" aria-label="Sales performance dashboard illustration">
+
+                        <!-- Dashboard Badge -->
+                        <span
+                            class="absolute top-4 left-4 z-10 grid size-8 place-items-center rounded-lg bg-dark text-white">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6m4 6V4" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </span>
+
+                        <!-- Arrow Badge -->
+                        <span
+                            class="absolute top-4 right-4 z-10 grid size-10 place-items-center rounded-full bg-white/80 text-dark transition-transform duration-300 group-hover:rotate-45 max-[420px]:size-8">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+
+                        <!-- Dashboard Preview -->
+                        <div class="relative w-[78%] max-w-[42rem] rounded-2xl border border-[#d5d2ca] bg-[#f9f8f5] p-[clamp(0.8rem,2vw,1.5rem)] text-dark shadow-2xl [transform:rotate(-4deg)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[-2deg] max-[420px]:w-[84%]"
+                            aria-hidden="true">
+
+                            <!-- Dashboard Header -->
+                            <div
+                                class="flex items-center justify-between gap-2 border-b border-[#dedbd3] pb-3 font-body text-[clamp(0.4rem,0.8vw,0.55rem)] font-bold tracking-[0.08em]">
+                                <span class="text-brand">DATA / LAB</span>
+                                <span class="text-[#888888]">SAMPLE DATA</span>
+                            </div>
+
+                            <h3 class="mt-3 mb-3 font-display text-[clamp(0.85rem,2vw,1.25rem)] font-bold">
+                                Sales performance
+                            </h3>
+
+                            <!-- KPI Cards -->
+                            <div class="grid grid-cols-3 gap-2">
+
+                                <div
+                                    class="grid gap-1 rounded-lg border border-[#e5e3de] bg-white p-[clamp(0.4rem,1vw,0.65rem)]">
+                                    <span
+                                        class="font-body text-[clamp(0.38rem,0.7vw,0.48rem)] font-bold text-[#888888]">
+                                        REVENUE
+                                    </span>
+                                    <strong class="font-body text-[clamp(0.65rem,1.5vw,1rem)]">
+                                        $128K
+                                    </strong>
+                                </div>
+
+                                <div
+                                    class="grid gap-1 rounded-lg border border-[#e5e3de] bg-white p-[clamp(0.4rem,1vw,0.65rem)]">
+                                    <span
+                                        class="font-body text-[clamp(0.38rem,0.7vw,0.48rem)] font-bold text-[#888888]">
+                                        ORDERS
+                                    </span>
+                                    <strong class="font-body text-[clamp(0.65rem,1.5vw,1rem)]">
+                                        1,420
+                                    </strong>
+                                </div>
+
+                                <div
+                                    class="grid gap-1 rounded-lg border border-[#e5e3de] bg-white p-[clamp(0.4rem,1vw,0.65rem)]">
+                                    <span
+                                        class="font-body text-[clamp(0.38rem,0.7vw,0.48rem)] font-bold text-[#888888]">
+                                        MARGIN
+                                    </span>
+                                    <strong class="font-body text-[clamp(0.65rem,1.5vw,1rem)]">
+                                        18.6%
+                                    </strong>
+                                </div>
+
+                            </div>
+
+                            <!-- Sales Chart -->
+                            <div class="mt-3 rounded-lg border border-[#e5e3de] bg-white p-3">
+
+                                <div
+                                    class="flex justify-between font-body text-[clamp(0.4rem,0.7vw,0.5rem)] font-bold text-[#888888]">
+                                    <span>Monthly sales</span>
+                                    <span>JAN — JUN</span>
+                                </div>
+
+                                <div
+                                    class="mt-2 flex h-[clamp(3rem,9vw,6rem)] items-end justify-around gap-1 border-b border-[#dedbd3]">
+
+                                    <span class="h-[45%] w-[5%] rounded-t bg-brand"></span>
+                                    <span class="h-[60%] w-[5%] rounded-t bg-brand"></span>
+                                    <span class="h-[78%] w-[5%] rounded-t bg-brand"></span>
+                                    <span class="h-[60%] w-[5%] rounded-t bg-brand"></span>
+                                    <span class="h-[90%] w-[5%] rounded-t bg-brand"></span>
+                                    <span class="h-[78%] w-[5%] rounded-t bg-brand"></span>
+                                    <span class="h-[45%] w-[5%] rounded-t bg-brand"></span>
+                                    <span class="h-[60%] w-[5%] rounded-t bg-brand"></span>
+                                    <span class="h-[78%] w-[5%] rounded-t bg-brand"></span>
+                                    <span class="h-[90%] w-[5%] rounded-t bg-brand"></span>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Demo Stamp -->
+                        <span
+                            class="absolute top-[24%] left-[53%] z-10 grid size-[clamp(3.5rem,8vw,5.5rem)] rotate-12 place-items-center rounded-full border-4 border-dashed border-white/60 bg-brand font-body text-[clamp(0.6rem,1vw,0.85rem)] font-extrabold text-white shadow-xl">
+                            DEMO
+                        </span>
+                    </div>
+
+
+                    <!-- Project Details -->
+                    <div class="min-w-0">
+
+                        <p class="mb-5 font-body text-xs font-bold tracking-[0.12em] text-[#b7b7b7]">
+                            PROJECT 01
+                            <span class="px-2 text-[#e8a33d]">/</span>
+                            DATA ANALYTICS
+                        </p>
+
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-4 max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-3">
+
+                            <h3
+                                class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-normal tracking-[-0.04em]">
+                                SALES OVERVIEW
+                            </h3>
+
+                            <div
+                                class="flex flex-wrap gap-3 font-body text-xs font-bold tracking-[0.04em] text-[#d3c7b5]">
+                                <span>POWER BI</span>
+                                <span>SQL</span>
+                            </div>
+
+                        </div>
+
+                        <p
+                            class="mt-5 max-w-[36rem] font-body text-[clamp(0.95rem,1.3vw,1.1rem)] leading-relaxed text-[#c1c1c1]">
+                            A sample dashboard for comparing revenue, order volume, and monthly sales trends.
+                        </p>
+
+                    </div>
+                </article>
+
+
+                <article
+                    class="group grid min-w-0 grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] items-center gap-[clamp(2rem,5vw,5rem)] [&>.project-visual]:order-2 [&>.project-details]:order-1 max-[900px]:grid-cols-1 max-[900px]:gap-7 max-[900px]:[&>*]:order-none">
+
+                    <!-- Project Visual -->
+                    <div class="project-visual relative grid aspect-[1.34] min-w-0 place-items-center overflow-hidden rounded-[clamp(1rem,2vw,1.75rem)] bg-[#dedfd9] max-[900px]:aspect-[1.4] max-[600px]:aspect-[1.2] max-[420px]:aspect-[1.05]"
+                        role="img" aria-label="Customer insights dashboard illustration">
+
+                        <!-- Dashboard Badge -->
+                        <span
+                            class="absolute top-4 left-4 z-10 grid size-8 place-items-center rounded-lg bg-dark text-white">
+                            <svg class="size-4" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <circle cx="9" cy="8" r="3" stroke="currentColor" stroke-width="2" />
+                                <path
+                                    d="M3.5 19c.5-3 2.3-4.5 5.5-4.5s5 1.5 5.5 4.5M16 5.5a3 3 0 0 1 0 5.8M17 14.8c2.1.5 3.3 1.9 3.7 4.2"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </span>
+
+                        <!-- Arrow Badge -->
+                        <span
+                            class="absolute top-4 right-4 z-10 grid size-10 place-items-center rounded-full bg-white/80 text-dark transition-transform duration-300 group-hover:rotate-45 max-[420px]:size-8">
+                            <svg class="size-5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                <path d="M7 17 17 7M8 7h9v9" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                        </span>
+
+                        <!-- Mobile Dashboard -->
+                        <div
+                            class="relative z-[1] h-[82%] max-h-[32rem] aspect-[0.72] rounded-[2rem] border-[0.35rem] border-[#252525] bg-[#252525] p-2 text-dark shadow-2xl [transform:rotate(-13deg)] transition-transform duration-500 group-hover:-translate-y-2 group-hover:rotate-[-9deg] max-[420px]:h-[78%]">
+
+                            <div
+                                class="flex h-full flex-col rounded-[1.45rem] bg-[#f5f5f0] px-[clamp(0.65rem,1.4vw,1rem)] py-4">
+
+                                <span
+                                    class="mb-4 h-[0.35rem] w-[36%] flex-none self-center rounded-full bg-dark"></span>
+
+                                <span class="font-body text-[0.5rem] font-bold tracking-[0.08em] text-[#888888]">
+                                    SAMPLE DATA
+                                </span>
+
+                                <h3 class="mt-2 mb-3 font-display text-[clamp(0.85rem,1.6vw,1.15rem)] font-bold">
+                                    Customer trends
+                                </h3>
+
+                                <!-- Customer Stat -->
+                                <div class="grid gap-2 rounded-xl bg-[#e9e9e2] p-3 font-body text-xs font-semibold">
+                                    <span>Returning customers</span>
+                                    <strong class="text-2xl">32%</strong>
+                                </div>
+
+                                <!-- Customer Chart -->
+                                <div
+                                    class="mt-auto flex h-[34%] items-end justify-around gap-1 rounded-xl bg-white p-3">
+
+                                    <span class="h-[42%] w-[12%] rounded-t bg-brand"></span>
+                                    <span class="h-[75%] w-[12%] rounded-t bg-brand"></span>
+                                    <span class="h-[58%] w-[12%] rounded-t bg-brand"></span>
+                                    <span class="h-[75%] w-[12%] rounded-t bg-brand"></span>
+                                    <span class="h-[42%] w-[12%] rounded-t bg-brand"></span>
+                                    <span class="h-[58%] w-[12%] rounded-t bg-brand"></span>
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Floating Segments Card -->
+                        <div
+                            class="absolute bottom-[13%] left-[12%] z-[2] grid w-[31%] max-w-44 gap-2 rounded-xl border border-[#e0d8c8] bg-[#fffdf7] p-[clamp(0.65rem,1.5vw,1rem)] text-dark shadow-xl [transform:rotate(5deg)]">
+
+                            <span class="font-body text-[0.5rem] font-bold tracking-[0.08em]">
+                                SEGMENTS
+                            </span>
+
+                            <strong class="font-body text-[clamp(1rem,2.5vw,1.75rem)]">
+                                04
+                            </strong>
+
+                            <div class="flex gap-1">
+                                <i class="size-2 rounded-full bg-brand"></i>
+                                <i class="size-2 rounded-full bg-[#d3c7b5]"></i>
+                                <i class="size-2 rounded-full bg-brand"></i>
+                                <i class="size-2 rounded-full bg-[#d3c7b5]"></i>
+                            </div>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Project Details -->
+                    <div class="project-details min-w-0">
+
+                        <p class="mb-5 font-body text-xs font-bold tracking-[0.12em] text-[#b7b7b7]">
+                            PROJECT 02
+                            <span class="px-2 text-[#e8a33d]">/</span>
+                            CUSTOMER INSIGHTS
+                        </p>
+
+                        <div
+                            class="flex flex-wrap items-baseline justify-between gap-4 max-[600px]:flex-col max-[600px]:items-start max-[600px]:gap-3">
+
+                            <h3
+                                class="font-display text-[clamp(2rem,4.5vw,3.5rem)] leading-none font-normal tracking-[-0.04em]">
+                                CUSTOMER TRENDS
+                            </h3>
+
+                            <div
+                                class="flex flex-wrap gap-3 font-body text-xs font-bold tracking-[0.04em] text-[#d3c7b5]">
+                                <span>PYTHON</span>
+                                <span>EXCEL</span>
+                            </div>
+
+                        </div>
+
+                        <p
+                            class="mt-5 max-w-[36rem] font-body text-[clamp(0.95rem,1.3vw,1.1rem)] leading-relaxed text-[#c1c1c1]">
+                            An exploration of sample purchase data to surface customer segments and repeat-order
+                            patterns.
+                        </p>
+
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+
+        <section id="capabilities" aria-labelledby="capabilities-heading"
+            class="overflow-hidden bg-dark px-[clamp(1rem,4vw,4rem)] py-[clamp(4rem,9vw,8rem)] text-white">
+            <div class="mx-auto max-w-[100rem]">
+
+                <!-- Section Heading -->
+                <h2 id="capabilities-heading"
+                    class="mb-[clamp(2rem,5vw,3rem)] font-display text-[clamp(2.5rem,6.5vw,5rem)] leading-[0.95] font-normal tracking-[-0.045em] uppercase">
+                    What I do
+                </h2>
+
+
+                <!-- Capability List -->
+                <div class="grid gap-[clamp(0.75rem,1.5vw,1.25rem)]">
+
+
+                    <!-- ==========================================
+                 CAPABILITY 01 - DATA ANALYSIS
+            =========================================== -->
+
+                    <article
+                        class="grid min-h-[14rem] grid-cols-[minmax(0,0.34fr)_minmax(0,1fr)] items-center gap-[clamp(1rem,4vw,4rem)] rounded-[1.1rem] bg-[#f3f3f0] p-[clamp(1.2rem,3.5vw,3.25rem)] text-dark  max-[640px]:min-h-0 max-[640px]:grid-cols-[minmax(3.5rem,0.2fr)_minmax(0,1fr)] max-[640px]:gap-4 max-[640px]:p-5 max-[380px]:gap-3 max-[380px]:p-4">
+
+                        <span
+                            class="font-display text-[clamp(4rem,14vw,12rem)] leading-[0.8] font-normal tracking-[-0.08em] text-[#2878d1]">
+                            01
+                        </span>
+
+                        <div class="min-w-0">
+
+                            <p
+                                class="mb-4 font-body text-[clamp(0.7rem,1vw,0.9rem)] leading-relaxed text-[#666666] max-[380px]:mb-2">
+                                DATA ANALYSIS
+                            </p>
+
+                            <h3
+                                class="font-display text-[clamp(1.7rem,4.7vw,4.5rem)] leading-none font-normal tracking-[-0.055em] max-[380px]:text-[1.5rem]">
+                                Data Analysis
+                            </h3>
+
+                            <p
+                                class="mt-4 max-w-[42rem] font-body text-[clamp(0.8rem,1.3vw,1.1rem)] leading-relaxed text-[#5d5d5d] max-[380px]:mt-2">
+                                Transforming raw data into meaningful insights through data cleaning, exploration,
+                                statistical analysis, and business-focused problem solving.
+                            </p>
+
+                        </div>
+                    </article>
+
+
+                    <!-- ==========================================
+                 CAPABILITY 02 - DATA VISUALIZATION
+            =========================================== -->
+
+                    <article
+                        class="grid min-h-[14rem] grid-cols-[minmax(0,0.34fr)_minmax(0,1fr)] items-center gap-[clamp(1rem,4vw,4rem)] rounded-[1.1rem] bg-[#f3f3f0] p-[clamp(1.2rem,3.5vw,3.25rem)] text-dark   max-[640px]:min-h-0 max-[640px]:grid-cols-[minmax(3.5rem,0.2fr)_minmax(0,1fr)] max-[640px]:gap-4 max-[640px]:p-5 max-[380px]:gap-3 max-[380px]:p-4">
+
+                        <span
+                            class="font-display text-[clamp(4rem,14vw,12rem)] leading-[0.8] font-normal tracking-[-0.08em] text-[#2878d1]">
+                            02
+                        </span>
+
+                        <div class="min-w-0">
+
+                            <p
+                                class="mb-4 font-body text-[clamp(0.7rem,1vw,0.9rem)] leading-relaxed text-[#666666] max-[380px]:mb-2">
+                                DATA VISUALIZATION
+                            </p>
+
+                            <h3
+                                class="font-display text-[clamp(1.7rem,4.7vw,4.5rem)] leading-none font-normal tracking-[-0.055em] max-[380px]:text-[1.5rem]">
+                                Data Visualization
+                            </h3>
+
+                            <p
+                                class="mt-4 max-w-[42rem] font-body text-[clamp(0.8rem,1.3vw,1.1rem)] leading-relaxed text-[#5d5d5d] max-[380px]:mt-2">
+                                Creating interactive dashboards and visual reports that help businesses understand
+                                performance and make smarter decisions.
+                            </p>
+
+                        </div>
+                    </article>
+
+
+                    <!-- ==========================================
+                 CAPABILITY 03 - SQL
+            =========================================== -->
+
+                    <article
+                        class="grid min-h-[14rem] grid-cols-[minmax(0,0.34fr)_minmax(0,1fr)] items-center gap-[clamp(1rem,4vw,4rem)] rounded-[1.1rem] bg-[#f3f3f0] p-[clamp(1.2rem,3.5vw,3.25rem)] text-dark  max-[640px]:min-h-0 max-[640px]:grid-cols-[minmax(3.5rem,0.2fr)_minmax(0,1fr)] max-[640px]:gap-4 max-[640px]:p-5 max-[380px]:gap-3 max-[380px]:p-4">
+
+                        <span
+                            class="font-display text-[clamp(4rem,14vw,12rem)] leading-[0.8] font-normal tracking-[-0.08em] text-[#2878d1]">
+                            03
+                        </span>
+
+                        <div class="min-w-0">
+
+                            <p
+                                class="mb-4 font-body text-[clamp(0.7rem,1vw,0.9rem)] leading-relaxed text-[#666666] max-[380px]:mb-2">
+                                SQL & DATABASES
+                            </p>
+
+                            <h3
+                                class="font-display text-[clamp(1.7rem,4.7vw,4.5rem)] leading-none font-normal tracking-[-0.055em] max-[380px]:text-[1.5rem]">
+                                SQL
+                            </h3>
+
+                            <p
+                                class="mt-4 max-w-[42rem] font-body text-[clamp(0.8rem,1.3vw,1.1rem)] leading-relaxed text-[#5d5d5d] max-[380px]:mt-2">
+                                Working with relational databases, writing optimized queries, joining datasets, and
+                                extracting business insights from structured data.
+                            </p>
+
+                        </div>
+                    </article>
+
+
+                    <!-- ==========================================
+                 CAPABILITY 04 - PYTHON
+            =========================================== -->
+
+                    <article
+                        class="grid min-h-[14rem] grid-cols-[minmax(0,0.34fr)_minmax(0,1fr)] items-center gap-[clamp(1rem,4vw,4rem)] rounded-[1.1rem] bg-[#f3f3f0] p-[clamp(1.2rem,3.5vw,3.25rem)] text-dark  max-[640px]:min-h-0 max-[640px]:grid-cols-[minmax(3.5rem,0.2fr)_minmax(0,1fr)] max-[640px]:gap-4 max-[640px]:p-5 max-[380px]:gap-3 max-[380px]:p-4">
+
+                        <span
+                            class="font-display text-[clamp(4rem,14vw,12rem)] leading-[0.8] font-normal tracking-[-0.08em] text-[#2878d1]">
+                            04
+                        </span>
+
+                        <div class="min-w-0">
+
+                            <p
+                                class="mb-4 font-body text-[clamp(0.7rem,1vw,0.9rem)] leading-relaxed text-[#666666] max-[380px]:mb-2">
+                                PYTHON & AUTOMATION
+                            </p>
+
+                            <h3
+                                class="font-display text-[clamp(1.7rem,4.7vw,4.5rem)] leading-none font-normal tracking-[-0.055em] max-[380px]:text-[1.5rem]">
+                                Python
+                            </h3>
+
+                            <p
+                                class="mt-4 max-w-[42rem] font-body text-[clamp(0.8rem,1.3vw,1.1rem)] leading-relaxed text-[#5d5d5d] max-[380px]:mt-2">
+                                Using Python for data manipulation, cleaning, exploratory analysis, and automating
+                                repetitive analytical tasks.
+                            </p>
+
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+
+        <section
+            class="relative grid min-h-[100svh] place-items-center overflow-hidden bg-brand px-[clamp(1.25rem,5vw,5rem)] py-[clamp(4rem,10vh,8rem)] text-white"
+            aria-label="A note on my approach to data">
+
+            <figure class="m-0 w-full max-w-[1100px] text-center">
+                <span
+                    class="mb-[clamp(1.25rem,4svh,2.5rem)] block font-display text-[clamp(4rem,8vw,10rem)] font-normal leading-[0.65]"
+                    aria-hidden="true">“</span>
+
+                <blockquote>
+                    <p
+                        class="m-0 font-display text-[clamp(2rem,5.5vw,5rem)] font-normal uppercase leading-[0.96] tracking-[-0.035em]">
+                        The more we know, the more we realize how much we do not know.
+                    </p>
+                </blockquote>
+
+                <figcaption
+                    class="mt-[clamp(1.75rem,5svh,3rem)] text-[clamp(0.8rem,1vw,0.85rem)] font-medium tracking-[0.06em]">
+                    Aristotle
+                </figcaption>
+            </figure>
+        </section>
+
+
+
+
+    </main>
+
+
+
+
+    <footer class="relative isolate h-[590px] overflow-hidden bg-brand text-[#f9f9f9] max-[760px]:h-[620px]">
+
+        <!-- Last Updated -->
+        <div class="absolute left-[9%] top-[50px] z-10 max-[760px]:left-5 max-[760px]:top-8">
+            <p class="mb-3 text-[12px] font-medium uppercase text-white/55">
+                Last Updated
+            </p>
+
+            <p class="m-0 text-[16px] font-medium" id="time">
+                November 15th, 2026
+            </p>
+        </div>
+
+        <!-- Current Location -->
+        <div
+            class="absolute right-[9%] top-[50px] z-10 text-right max-[760px]:right-5 max-[760px]:top-8 max-[760px]:hidden">
+            <p class="mb-3 text-[13px] font-medium uppercase text-white/55">
+                Currently
+            </p>
+
+            <p class="m-0 flex items-center gap-1 text-[18px] font-medium">
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 1 1 20 10Z" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" />
+                    <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="2" />
+                </svg>
+                New Delhi, India
+            </p>
+        </div>
+
+        <!-- Letter Card -->
+        <article
+            class="absolute left-1/2 top-[75px] z-[4] h-[354px] w-[550px] -translate-x-1/2 rotate-[-2deg] overflow-hidden rounded-[12px] bg-[repeating-linear-gradient(to_bottom,#171717_0px,#171717_16px,#262626_17px,#262626_18px)] px-10 py-10 shadow-[0_8px_20px_rgba(80,23,5,0.16)] max-[760px]:top-[118px] max-[760px]:h-[330px] max-[760px]:w-[82%] max-[760px]:px-7 max-[760px]:py-8">
+
+            <p class="mb-7 font-mono text-[12px] uppercase text-[#807e7e]">
+                Note from Aniket
+            </p>
+
+            <p
+                class="m-0 font-[Georgia,'Times_New_Roman',serif] text-[22px] leading-[1.75] tracking-[-0.02em] text-[#fcfcfc] max-[760px]:text-[18px]">
+                Hi, thank you for being here &lt;3<br>
+                Design, to me, is care and intentionality.<br><br>
+                If something here stayed with you,<br><br>
+                say
+                <a class="underline decoration-white/55 underline-offset-4" href="mailto:aniketkumarrai271@gmail.com">
+                    aniketkumarrai@gmail.com
+                </a>!
+            </p>
+        </article>
+
+        <!-- Social Links -->
+        <nav class="absolute bottom-[20px] left-1/2 z-[6] flex h-[150px] w-[570px] -translate-x-1/2 items-end justify-center max-[760px]:bottom-[-2px] max-[760px]:w-[440px] max-[760px]:scale-[0.72] max-[760px]:origin-bottom"
+            aria-label="Social links">
+
+            <!-- Email -->
+            <a href="https://mail.google.com/mail/?view=cm&fs=1&to=aniketkumarrai271@gmail.com" target="_blank"
+                rel="noopener noreferrer" aria-label="Email"
+                class="absolute bottom-0 left-0 grid h-[150px] w-[150px] place-items-center overflow-hidden rounded-[44px] border-[6px] border-white bg-brand text-white shadow-[0_2px_0_rgba(255,255,255,0.7)] transition-transform duration-[180ms] ease-[ease] hover:z-10 hover:-translate-y-[10px] hover:rotate-0">
+
+                <svg class="h-[88px] w-[88px]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <rect x="18" y="25" width="64" height="50" rx="5" fill="#fff" />
+                    <path d="M18 27l32 24 32-24" fill="none" stroke="#fa521a" stroke-width="6" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="https://www.linkedin.com/in/aniket-kumar-rai-b8523535b/" aria-label="LinkedIn"
+                class="absolute bottom-0 left-[140px] grid h-[150px] w-[150px] rotate-[-9deg] place-items-center overflow-hidden rounded-[44px] border-[6px] border-white bg-brand text-white shadow-[0_2px_0_rgba(255,255,255,0.7)] transition-transform duration-[180ms] ease-[ease] hover:z-10 hover:-translate-y-[10px] hover:rotate-0">
+
+                <svg class="h-[88px] w-[88px]" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                    <path
+                        d="M24 37h14v39H24V37Zm7-19a8 8 0 1 1 0 16 8 8 0 0 1 0-16Zm15 19h13v5h.2c1.8-3.4 6.2-7 12.8-7 13.7 0 16.2 9 16.2 20.7V76H74V58.2c0-4.2-.1-9.7-5.9-9.7-5.9 0-6.8 4.6-6.8 9.4V76H47.2V37H46Z" />
+                </svg>
+            </a>
+
+            <!-- GitHub -->
+            <a href="https://github.com/Aniket8929" aria-label="GitHub"
+                class="absolute bottom-0 left-[280px] grid h-[150px] w-[150px] rotate-[7deg] place-items-center overflow-hidden rounded-[44px] border-[6px] border-white bg-brand text-white shadow-[0_2px_0_rgba(255,255,255,0.7)] transition-transform duration-[180ms] ease-[ease] hover:z-10 hover:-translate-y-[10px] hover:rotate-0">
+
+                <svg class="h-[88px] w-[88px]" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                    <path fill-rule="evenodd"
+                        d="M50 16a34 34 0 0 0-10.8 66.2c1.7.3 2.3-.7 2.3-1.6v-6.2c-9.4 2-11.4-4-11.4-4-1.5-3.9-3.7-5-3.7-5-3-2.1.2-2.1.2-2.1 3.4.2 5.1 3.5 5.1 3.5 3 5.1 7.8 3.6 9.7 2.8.3-2.2 1.2-3.6 2.1-4.5-7.5-.9-15.4-3.8-15.4-16.7 0-3.7 1.3-6.7 3.5-9.1-.4-.9-1.5-4.3.3-9 0 0 2.9-.9 9.5 3.5a32.7 32.7 0 0 1 17.2 0c6.6-4.4 9.5-3.5 9.5-3.5 1.8 4.7.7 8.1.3 9 2.2 2.4 3.5 5.4 3.5 9.1 0 13-7.9 15.8-15.4 16.7 1.2 1 2.3 3.1 2.3 6.2v9.3c0 .9.6 1.9 2.3 1.6A34 34 0 0 0 50 16Z"
+                        clip-rule="evenodd" />
+                </svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/jerryaniket_01" aria-label="Instagram"
+                class="absolute bottom-0 left-[420px] grid h-[150px] w-[150px] rotate-[-10deg] place-items-center overflow-hidden rounded-[44px] border-[6px] border-white bg-brand text-white shadow-[0_2px_0_rgba(255,255,255,0.7)] transition-transform duration-[180ms] ease-[ease] hover:z-10 hover:-translate-y-[10px] hover:rotate-0">
+
+                <svg class="h-[88px] w-[88px]" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+                    <rect x="12" y="12" width="76" height="76" rx="22" stroke="currentColor" stroke-width="7"
+                        stroke-linecap="round" stroke-linejoin="round" />
+
+                    <circle cx="50" cy="50" r="18" stroke="currentColor" stroke-width="7" />
+                    <circle cx="73" cy="28" r="5" fill="currentColor" />
+                </svg>
+            </a>
+        </nav>
+    </footer>
+
+
+
+
+
+
+
+
+</body>
+
+</html>

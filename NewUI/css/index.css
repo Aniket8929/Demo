@@ -1,0 +1,58 @@
+@font-face {
+    font-family: "PortfolioBody";
+    src: url("../font/2zoNf0T7ZVmzRFQrODmo5OiEeY.woff2") format("woff2");
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "PortfolioDisplay";
+    src: url("../font/yDtI2UI8XcEg1W2je9XPN3Noo.woff2") format("woff2");
+    font-display: swap;
+}
+
+:root {
+    --brand: #fa521a;
+    --white: #ffffff;
+    --dark: #111111;
+
+    --font-body: "PortfolioBody", sans-serif;
+    --font-display: "PortfolioDisplay", sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: var(--font-body);
+}
+
+img,
+video,
+svg {
+    max-width: 100%;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+::selection {
+    background: var(--dark);
+    color: var(--white);
+}
+
+
+main {
+    background: var(--brand);
+}
